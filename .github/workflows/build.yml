@@ -23,14 +23,11 @@ jobs:
 
     - name: Build and Test with Gradle
       run: |
-        cd app
         chmod +x gradlew
-        ./gradlew build
+        ./gradlew :app:build
 
     - name: Publish package to GitHub Packages
-      run: |
-        cd app
-        ./gradlew publish
+      run: ./gradlew :app:publish
       env:
         USERNAME: ${{ github.actor }}
         TOKEN: ${{ secrets.GITHUB_TOKEN }}
